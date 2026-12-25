@@ -1,0 +1,22 @@
+const express = require("express");
+const app = express();
+const swaggerUi = require("swagger-ui-express");
+const swaggerSpec = require("./config/swagger");
+app.use(express.json());
+const projectRoutes = require("./routes/projectRoutes");
+const authRoutes = require("./routes/authRoutes");
+const taskRoutes = require("./routes/taskRoutes");
+const organizationRoutes = require("./routes/organizationRoutes");
+const teamRoutes = require("./routes/teamRoutes");
+const userRoutes = require("./routes/userRoutes");
+app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+app.use("/projects", projectRoutes);
+app.use("/auth", authRoutes);
+app.use("/tasks", taskRoutes);
+app.use("/organizations", organizationRoutes);
+app.use("/teams", teamRoutes);
+app.use("/users", userRoutes);
+app.get("/", (req, res) => {
+  res.send("Welcome to TaskFlow API!");
+});
+module.exports = app;

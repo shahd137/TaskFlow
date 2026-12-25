@@ -1,0 +1,15 @@
+node_modules/
+.env
+.env.*
+!.env.example
+
+/src/generated/prisma/
+uploads/
+coverage/
+*.log
+
+check-users.js
+get-employee.js
+test-app-db.js
+test-db.js
+test-refresh-token.js
